@@ -1,0 +1,17 @@
+{
+  "configurations": [
+    {
+      "name": "Linux / Default",
+      "includePath": [
+        "${workspaceFolder}/include"
+      ],
+      "defines": [
+        "_GNU_SOURCE"
+      ],
+      "cStandard": "gnu11",
+      "compileCommands": "${workspaceFolder}/compile_commands.json",
+      "intelliSenseMode": "linux-gcc-x64"
+    }
+  ],
+  "version": 4
+}

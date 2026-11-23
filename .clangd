@@ -1,0 +1,8 @@
+# ==============================================================================
+# [ADDED] clangd LSP Configuration
+# Points clangd to compile_commands.json at the project root (generated via
+# `make compile_commands`) so headers in include/ are resolved consistently
+# with Makefile across all IDEs (VS Code, Cursor, Antigravity, Neovim, etc.).
+# ==============================================================================
+CompileFlags:
+  CompilationDatabase: .

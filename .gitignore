@@ -1,0 +1,9 @@
+# Build artifacts
+build/
+bin/
+
+# Machine-specific compilation database (regenerate with: make compile_commands)
+compile_commands.json
+
+# OS files
+.DS_Store
