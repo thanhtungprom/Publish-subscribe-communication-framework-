@@ -3,170 +3,188 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pub/Sub Broker Studio</title>
+  <title>PubSub Social — Bảng tin thời gian thực</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
+  <!-- Top Navigation -->
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-dot"></div>
-      <div>
-        <h1>Pub/Sub Broker Studio</h1>
-        <p class="subtitle">C epoll TCP Broker · Decoupled Web Frontend</p>
-      </div>
+    <div class="topbar-left">
+      <div class="logo">P</div>
+      <span class="brand-name">PubSub Social</span>
     </div>
 
-    <div class="topbar-controls">
-      <label class="inline-field">
-        <span>Backend API</span>
-        <input id="backendUrl" type="text" placeholder="http://127.0.0.1:8000" />
-      </label>
-      <button id="btnPing" class="btn btn-ghost" disabled title="Gửi MSG_PING tới Broker">
-        Ping <span id="rttBadge" class="rtt-badge"></span>
-      </button>
-      <div id="statusBadge" class="status-pill disconnected">
+    <div class="topbar-search">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Tìm kiếm bài viết theo nội dung, tác giả hoặc chủ đề..."
+        disabled
+      />
+    </div>
+
+    <div class="topbar-right">
+      <div id="connPill" class="conn-pill offline" title="Trạng thái kết nối">
         <span class="dot"></span>
-        <span id="statusText">Chưa kết nối</span>
+        <span id="connText">Chưa đăng nhập</span>
       </div>
+      <div id="userBadge" class="user-badge hidden">
+        <div id="userAvatar" class="avatar sm">?</div>
+        <span id="userNameDisplay"></span>
+        <button id="btnLogout" class="btn-icon" title="Đổi tài khoản / Đăng xuất">↪</button>
+      </div>
+      <button id="btnOpenSettings" class="btn-icon" title="Cài đặt Server & Kết nối">⚙️</button>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Connection Bar -->
-    <section class="card connection-bar">
-      <div class="field-group">
-        <label for="brokerHost">Broker Host (IP / Hostname)</label>
-        <input id="brokerHost" type="text" value="127.0.0.1" placeholder="127.0.0.1 hoặc IP VPS" />
+  <!-- Login / Enter Name Screen -->
+  <main id="loginScreen" class="login-wrapper">
+    <section class="login-card">
+      <div class="login-header">
+        <div class="logo lg">P</div>
+        <h1>Chào mừng đến với PubSub Social</h1>
+        <p>Nhập tên hiển thị của bạn để bắt đầu đăng bài và theo dõi các chủ đề thời gian thực.</p>
       </div>
-      <div class="field-group small">
-        <label for="brokerPort">Port</label>
-        <input id="brokerPort" type="number" value="9000" min="1" max="65535" />
-      </div>
-      <div class="field-group">
-        <label for="clientId">Client ID</label>
-        <input id="clientId" type="text" placeholder="web-client-1" />
-      </div>
-      <div class="connection-actions">
-        <button id="btnConnect" class="btn btn-primary">Kết nối</button>
-        <button id="btnDisconnect" class="btn btn-danger" disabled>Ngắt kết nối</button>
+      <form id="loginForm" class="stack">
+        <div class="field">
+          <label for="loginName">Tên của bạn</label>
+          <input
+            id="loginName"
+            type="text"
+            placeholder="Ví dụ: Tùng, Minh Anh..."
+            maxlength="40"
+            required
+            autofocus
+          />
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg">Vào bảng tin</button>
+      </form>
+      <div class="login-footer">
+        <button type="button" id="btnLoginSettings" class="link-btn">⚙️ Cấu hình địa chỉ Server</button>
       </div>
     </section>
-
-    <!-- Main 2-Column Dashboard -->
-    <div class="grid">
-      <!-- Left Column: Subscribe, Publish, Active Topics -->
-      <div class="col">
-        <section class="card">
-          <div class="card-header">
-            <h2>Subscriber — Theo dõi Topic</h2>
-            <span id="subCountBadge" class="badge">0 topics</span>
-          </div>
-          <form id="subscribeForm" class="row-form">
-            <input id="subTopic" type="text" placeholder="VD: sensors/temp, chat/room1..." required />
-            <button type="submit" class="btn btn-primary" data-requires-conn disabled>Subscribe</button>
-          </form>
-          <div id="subscribedList" class="chip-list">
-            <span class="muted">Chưa đăng ký topic nào.</span>
-          </div>
-        </section>
-
-        <section class="card">
-          <div class="card-header">
-            <h2>Publisher — Gửi tin nhắn</h2>
-            <span id="publishAck" class="muted small-text"></span>
-          </div>
-          <form id="publishForm" class="stack-form">
-            <div class="field-group">
-              <label for="pubTopic">Topic đích</label>
-              <input id="pubTopic" type="text" placeholder="VD: sensors/temp" required />
-            </div>
-            <div class="field-group">
-              <label for="pubPayload">Payload (Text / JSON)</label>
-              <textarea id="pubPayload" rows="4" placeholder='{"temp": 28.5, "unit": "C"}'></textarea>
-            </div>
-            <div class="form-footer">
-              <button type="button" id="btnSampleJson" class="btn btn-ghost">Chèn JSON mẫu</button>
-              <button type="submit" class="btn btn-success" data-requires-conn disabled>Publish</button>
-            </div>
-          </form>
-        </section>
-
-        <section class="card">
-          <div class="card-header">
-            <h2>Danh sách Topic trên Broker</h2>
-            <button id="btnRefreshTopics" class="btn btn-ghost" data-requires-conn disabled>Làm mới</button>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Topic</th>
-                  <th>Subscribers</th>
-                  <th>Published</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody id="topicsTableBody">
-                <tr><td colspan="4" class="muted center">Kết nối và bấm "Làm mới" để xem topic.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </div>
-
-      <!-- Right Column: Live Feed & Load Tester -->
-      <div class="col">
-        <section class="card feed-card">
-          <div class="card-header">
-            <h2>Luồng tin nhắn Real-time</h2>
-            <div class="feed-actions">
-              <input id="feedFilter" class="filter-input" type="text" placeholder="Lọc theo topic..." />
-              <span id="msgCountBadge" class="badge">0</span>
-              <button id="btnClearFeed" class="btn btn-ghost">Xóa log</button>
-            </div>
-          </div>
-          <div id="messageFeed" class="feed-list">
-            <div class="empty-state">Kết nối tới Broker để nhận tin nhắn theo thời gian thực.</div>
-          </div>
-        </section>
-
-        <section class="card">
-          <div class="card-header">
-            <h2>Kiểm thử chịu tải (Load Test)</h2>
-            <span class="muted small-text">Gọi REST API <code>POST /api/loadtest</code></span>
-          </div>
-          <form id="loadTestForm" class="load-grid">
-            <div class="field-group">
-              <label for="ltTopic">Topic</label>
-              <input id="ltTopic" type="text" value="load_test" required />
-            </div>
-            <div class="field-group">
-              <label for="ltSubs">Subscribers</label>
-              <input id="ltSubs" type="number" value="20" min="1" max="500" required />
-            </div>
-            <div class="field-group">
-              <label for="ltPubs">Publishers</label>
-              <input id="ltPubs" type="number" value="5" min="1" max="100" required />
-            </div>
-            <div class="field-group">
-              <label for="ltMsgs">Msgs / Pub</label>
-              <input id="ltMsgs" type="number" value="200" min="1" max="10000" required />
-            </div>
-            <div class="field-group">
-              <label for="ltSize">Payload (bytes)</label>
-              <input id="ltSize" type="number" value="256" min="1" max="65536" required />
-            </div>
-            <div class="field-group align-end">
-              <button id="btnRunLoadTest" type="submit" class="btn btn-primary full-width">Bắn tải</button>
-            </div>
-          </form>
-
-          <div id="loadTestResult" class="metrics-grid hidden"></div>
-          <div id="loadTestError" class="error-banner hidden"></div>
-        </section>
-      </div>
-    </div>
   </main>
+
+  <!-- Main Social Feed App -->
+  <main id="appScreen" class="app-layout hidden">
+    <!-- Left Sidebar: Followed Topics & Discovery -->
+    <aside class="sidebar">
+      <section class="card">
+        <div class="card-title-row">
+          <h2>Đang theo dõi</h2>
+          <span id="followCount" class="pill-count">0</span>
+        </div>
+
+        <form id="followForm" class="inline-form">
+          <input id="followInput" type="text" placeholder="Nhập chủ đề (vd: cong-nghe)" required />
+          <button type="submit" class="btn btn-primary">Theo dõi</button>
+        </form>
+
+        <div id="followedList" class="topic-list">
+          <p class="muted small">Bạn chưa theo dõi chủ đề nào.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title-row">
+          <h2>Khám phá chủ đề</h2>
+          <button id="btnRefreshTopics" class="link-btn small">Làm mới</button>
+        </div>
+        <div id="discoverList" class="discover-list">
+          <p class="muted small">Đang tải danh sách chủ đề...</p>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Center Column: Composer + Newsfeed -->
+    <section class="feed-column">
+      <!-- Create Post Card -->
+      <div class="card composer-card">
+        <div class="composer-top">
+          <div id="composerAvatar" class="avatar">?</div>
+          <div class="composer-meta">
+            <strong id="composerAuthor">Bạn</strong>
+            <span class="muted small">Đăng bài mới tới những người đang theo dõi chủ đề</span>
+          </div>
+        </div>
+        <form id="postForm" class="stack">
+          <div class="composer-topic-row">
+            <label for="postTopic">Chủ đề:</label>
+            <input
+              id="postTopic"
+              type="text"
+              placeholder="vd: tin-tuc, giai-tri, it4062..."
+              value="chung"
+              required
+            />
+          </div>
+          <textarea
+            id="postContent"
+            rows="3"
+            placeholder="Bạn đang nghĩ gì? Chia sẻ ngay..."
+            required
+          ></textarea>
+          <div class="composer-actions">
+            <span id="postStatus" class="muted small"></span>
+            <button type="submit" class="btn btn-primary">Đăng bài</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Feed Filter Bar -->
+      <div class="feed-bar">
+        <div class="feed-tabs">
+          <button id="tabAll" class="tab active" type="button">Tất cả bài viết</button>
+          <span id="activeTopicFilterBadge" class="filter-chip hidden">
+            Chủ đề: <strong id="activeTopicFilterName"></strong>
+            <button id="btnClearTopicFilter" type="button" title="Bỏ lọc">×</button>
+          </span>
+        </div>
+        <span id="postCountLabel" class="muted small">0 bài viết</span>
+      </div>
+
+      <!-- Posts Stream -->
+      <div id="feedList" class="posts-stream">
+        <div class="empty-feed">
+          <p>Chưa có bài viết nào.</p>
+          <p class="muted small">Hãy theo dõi một chủ đề ở cột bên trái hoặc tự đăng bài viết đầu tiên!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Settings Modal (Backend & Broker Config) -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Cài đặt kết nối Server</h2>
+        <button id="btnCloseSettings" class="btn-icon" type="button">✕</button>
+      </div>
+      <form id="settingsForm" class="stack">
+        <div class="field">
+          <label for="cfgBackendUrl">Backend API URL</label>
+          <input id="cfgBackendUrl" type="text" placeholder="http://127.0.0.1:8000" required />
+          <span class="hint">Địa chỉ FastAPI Gateway (mặc định cổng 8000).</span>
+        </div>
+        <div class="field-row">
+          <div class="field grow">
+            <label for="cfgBrokerHost">Broker Host (C Server)</label>
+            <input id="cfgBrokerHost" type="text" placeholder="127.0.0.1" required />
+          </div>
+          <div class="field w-110">
+            <label for="cfgBrokerPort">Port</label>
+            <input id="cfgBrokerPort" type="number" min="1" max="65535" required />
+          </div>
+        </div>
+        <span class="hint">Nếu Backend và C Broker chạy cùng VPS, giữ Broker Host là <code>127.0.0.1</code>.</span>
+
+        <div class="modal-actions">
+          <button type="button" id="btnResetSettings" class="btn btn-ghost">Mặc định</button>
+          <button type="submit" class="btn btn-primary">Lưu & Áp dụng</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <script type="module" src="./app.js"></script>
 </body>
