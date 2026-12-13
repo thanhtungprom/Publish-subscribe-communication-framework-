@@ -1,0 +1,6 @@
+--- Socket statistics during server startup ---
+tcp   LISTEN 0      1024         0.0.0.0:9005      0.0.0.0:*    users:(("memcheck-amd64-",pid=14055,fd=3))
+
+--- Socket statistics after test completion ---
+tcp   LISTEN 0      1024         0.0.0.0:9005      0.0.0.0:*    users:(("memcheck-amd64-",pid=14055,fd=3))
+

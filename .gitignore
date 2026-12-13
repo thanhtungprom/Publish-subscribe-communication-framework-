@@ -1,0 +1,22 @@
+# Build artifacts
+build/
+bin/
+*.o
+*.d
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE / Editor
+.vscode/
+.idea/
+compile_commands.json
+*.swp
+
+# Crash / OS files
+vgcore.*
+core
+.DS_Store
+Thumbs.db

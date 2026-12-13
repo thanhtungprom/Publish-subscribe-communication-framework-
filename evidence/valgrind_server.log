@@ -1,0 +1,117 @@
+==14055== Memcheck, a memory error detector
+==14055== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==14055== Using Valgrind-3.26.0 and LibVEX; rerun with -h for copyright info
+==14055== Command: ./bin/server 9005
+==14055== 
+===================================================================
+  IT4062 Publish/Subscribe Broker Server is running
+  Listening on: 0.0.0.0:9005
+  Architecture: Non-blocking I/O Multiplexing (epoll)
+===================================================================
+[CONNECT] New client connection from 127.0.0.1:54604 (FD 5). Active clients: 1
+[CONNECT] New client connection from 127.0.0.1:54612 (FD 6). Active clients: 2
+[AUTH] Client identified as 'fast_subscriber' (FD 5)
+[AUTH] Client identified as 'slow_subscriber' (FD 6)
+[SUB] Client 'fast_subscriber' subscribed to topic 'test/stream' (Current subs: 1)
+[SUB] Client 'slow_subscriber' subscribed to topic 'test/stream' (Current subs: 2)
+[CONNECT] New client connection from 127.0.0.1:54622 (FD 7). Active clients: 3
+[AUTH] Client identified as 'test_publisher' (FD 7)
+[DISCONNECT] Client 'test_publisher' (FD 7) disconnected. Unsubscribing from all topics.
+[DISCONNECT] Client 'slow_subscriber' (FD 6) disconnected. Unsubscribing from all topics.
+[DISCONNECT] Client 'fast_subscriber' (FD 5) disconnected. Unsubscribing from all topics.
+[CONNECT] New client connection from 127.0.0.1:54636 (FD 5). Active clients: 1
+[AUTH] Client identified as 'sub_1' (FD 5)
+[CONNECT] New client connection from 127.0.0.1:54650 (FD 6). Active clients: 2
+[CONNECT] New client connection from 127.0.0.1:54656 (FD 7). Active clients: 3
+[CONNECT] New client connection from 127.0.0.1:54666 (FD 8). Active clients: 4
+[SUB] Client 'sub_1' subscribed to topic 'benchmark/topic_0' (Current subs: 1)
+[AUTH] Client identified as 'sub_4' (FD 8)
+[AUTH] Client identified as 'sub_2' (FD 6)
+[AUTH] Client identified as 'sub_3' (FD 7)
+[CONNECT] New client connection from 127.0.0.1:54676 (FD 9). Active clients: 5
+[CONNECT] New client connection from 127.0.0.1:54690 (FD 10). Active clients: 6
+[SUB] Client 'sub_2' subscribed to topic 'benchmark/topic_0' (Current subs: 2)
+[SUB] Client 'sub_3' subscribed to topic 'benchmark/topic_0' (Current subs: 3)
+[SUB] Client 'sub_4' subscribed to topic 'benchmark/topic_0' (Current subs: 4)
+[CONNECT] New client connection from 127.0.0.1:54694 (FD 11). Active clients: 7
+[CONNECT] New client connection from 127.0.0.1:54702 (FD 12). Active clients: 8
+[CONNECT] New client connection from 127.0.0.1:54710 (FD 13). Active clients: 9
+[CONNECT] New client connection from 127.0.0.1:54724 (FD 14). Active clients: 10
+[CONNECT] New client connection from 127.0.0.1:54736 (FD 15). Active clients: 11
+[AUTH] Client identified as 'sub_5' (FD 9)
+[AUTH] Client identified as 'sub_6' (FD 10)
+[SUB] Client 'sub_5' subscribed to topic 'benchmark/topic_0' (Current subs: 5)
+[AUTH] Client identified as 'sub_7' (FD 11)
+[AUTH] Client identified as 'sub_8' (FD 12)
+[AUTH] Client identified as 'sub_9' (FD 13)
+[AUTH] Client identified as 'sub_10' (FD 14)
+[AUTH] Client identified as 'sub_11' (FD 15)
+[SUB] Client 'sub_7' subscribed to topic 'benchmark/topic_1' (Current subs: 1)
+[SUB] Client 'sub_8' subscribed to topic 'benchmark/topic_1' (Current subs: 2)
+[SUB] Client 'sub_9' subscribed to topic 'benchmark/topic_1' (Current subs: 3)
+[SUB] Client 'sub_10' subscribed to topic 'benchmark/topic_1' (Current subs: 4)
+[SUB] Client 'sub_6' subscribed to topic 'benchmark/topic_1' (Current subs: 5)
+[CONNECT] New client connection from 127.0.0.1:54750 (FD 16). Active clients: 12
+[CONNECT] New client connection from 127.0.0.1:54766 (FD 17). Active clients: 13
+[CONNECT] New client connection from 127.0.0.1:54780 (FD 18). Active clients: 14
+[CONNECT] New client connection from 127.0.0.1:54796 (FD 19). Active clients: 15
+[SUB] Client 'sub_11' subscribed to topic 'benchmark/topic_2' (Current subs: 1)
+[AUTH] Client identified as 'sub_12' (FD 16)
+[AUTH] Client identified as 'sub_13' (FD 17)
+[AUTH] Client identified as 'sub_14' (FD 18)
+[AUTH] Client identified as 'sub_15' (FD 19)
+[SUB] Client 'sub_12' subscribed to topic 'benchmark/topic_2' (Current subs: 2)
+[SUB] Client 'sub_13' subscribed to topic 'benchmark/topic_2' (Current subs: 3)
+[SUB] Client 'sub_14' subscribed to topic 'benchmark/topic_2' (Current subs: 4)
+[SUB] Client 'sub_15' [SECURITY/MALFORMED] Client 'client_fd5' sent invalid frame header (Magic 0xDEAD, Ver 1). Disconnecting!
+[SECURITY/MALFORMED] Client 'client_fd5' sent invalid frame header (Magic 0x5053, Ver 1). Disconnecting!
+subscribed to topic 'benchmark/topic_2' (Current subs: 5)
+[CONNECT] New client connection from 127.0.0.1:54812 (FD 20). Active clients: 16
+[AUTH] Client identified as 'pub_for_benchmark/topic_0' (FD 20)
+[DISCONNECT] Client 'pub_for_benchmark/topic_0' (FD 20) disconnected. Unsubscribing from all topics.
+[CONNECT] New client connection from 127.0.0.1:54816 (FD 20). Active clients: 16
+[AUTH] Client identified as 'pub_for_benchmark/topic_1' (FD 20)
+[DISCONNECT] Client 'pub_for_benchmark/topic_1' (FD 20) disconnected. Unsubscribing from all topics.
+[CONNECT] New client connection from 127.0.0.1:54818 (FD 20). Active clients: 16
+[AUTH] Client identified as 'pub_for_benchmark/topic_2' (FD 20)
+[DISCONNECT] Client 'pub_for_benchmark/topic_2' (FD 20) disconnected. Unsubscribing from all topics.
+[DISCONNECT] Client 'sub_15' (FD 19) disconnected. Unsubscribing from all topics.
+[DISCONNECT] Client 'sub_14' (FD 18) disconnected. Unsubscribing from all topics.
+[DISCONNECT] Client 'sub_11' (FD 15) disconnected. Unsubscribing from all topics.
+[DISCONNECT] Client 'sub_5' (FD 9) disconnected. Unsubscribing from all topics.
+[DISCONNECT] Client 'sub_1' (FD 5) disconnected. Unsubscribing from all topics.
+[DISCONNECT] Client 'sub_4' (FD 8) disconnected. Unsubscribing from all topics.
+[DISCONNECT] Client 'sub_2' (FD 6) disconnected. Unsubscribing from all topics.
+[DISCONNECT] Client 'sub_3' (FD 7) disconnected. Unsubscribing from all topics.
+[DISCONNECT] Client 'sub_10' (FD 14) disconnected. Unsubscribing from all topics.
+[DISCONNECT] Client 'sub_7' (FD 11) disconnected. Unsubscribing from all topics.
+[DISCONNECT] Client 'sub_6' (FD 10) disconnected. Unsubscribing from all topics.
+[DISCONNECT] Client 'sub_12' (FD 16) disconnected. Unsubscribing from all topics.
+[DISCONNECT] Client 'sub_13' (FD 17) disconnected. Unsubscribing from all topics.
+[DISCONNECT] Client 'sub_8' (FD 12) disconnected. Unsubscribing from all topics.
+[DISCONNECT] Client 'sub_9' (FD 13) disconnected. Unsubscribing from all topics.
+[CONNECT] New client connection from 127.0.0.1:48956 (FD 5). Active clients: 1
+[DISCONNECT] Client 'client_fd5' (FD 5) disconnected. Unsubscribing from all topics.
+[CONNECT] New client connection from 127.0.0.1:48966 (FD 5). Active clients: 1
+[DISCONNECT] Client 'client_fd5' (FD 5) disconnected. Unsubscribing from all topics.
+[CONNECT] New client connection from 127.0.0.1:48970 (FD 5). Active clients: 1
+[DISCONNECT] Client 'client_fd5' (FD 5) disconnected. Unsubscribing from all topics.
+[CONNECT] New client connection from 127.0.0.1:48982 (FD 5). Active clients: 1
+[AUTH] Client identified as 'verifier' (FD 5)
+[DISCONNECT] Client 'verifier' (FD 5) disconnected. Unsubscribing from all topics.
+
+[SIGNAL] Received signal 2 (SIGINT), terminating gracefully...
+
+[SHUTDOWN] Server event loop stopped. Cleaning up all resources...
+[SHUTDOWN] All sockets closed and memory released cleanly. 0 leaks guaranteed.
+==14055== 
+==14055== FILE DESCRIPTORS: 3 open (3 inherited) at exit.
+==14055== 
+==14055== HEAP SUMMARY:
+==14055==     in use at exit: 0 bytes in 0 blocks
+==14055==   total heap usage: 13,446 allocs, 13,446 frees, 1,123,648 bytes allocated
+==14055== 
+==14055== All heap blocks were freed -- no leaks are possible
+==14055== 
+==14055== For lists of detected and suppressed errors, rerun with: -s
+==14055== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
